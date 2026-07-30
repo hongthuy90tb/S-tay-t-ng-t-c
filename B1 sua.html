@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Giảng: Dân Tộc Và Dân Số</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6', 
+                            600: '#7c3aed', // Main Vibrant Purple
+                            700: '#6d28d9',
+                            800: '#5b21b6', // Dark Sidebar Purple
+                            900: '#4c1d95',
+                        },
+                        secondary: {
+                            500: '#f59e0b',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'zoom-in': 'zoomIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s ease-out forwards',
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        zoomIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Flip Card */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        /* Hide scrollbar for nav */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Custom Radio */
+        input[type="radio"]:checked { accent-color: #7c3aed; }
+        
+        /* Table Styles for T/F */
+        .styled-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 1rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .styled-table thead tr {
+            background-color: #6d28d9;
+            color: #ffffff;
+            text-align: center;
+        }
+        .styled-table th, .styled-table td {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+        }
+        .styled-table tbody tr {
+            background-color: #ffffff;
+        }
+        .styled-table tbody tr:nth-of-type(even) {
+            background-color: #f8fafc;
+        }
+        .styled-table tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+        .styled-table th { font-weight: 600; text-transform: uppercase; font-size: 0.875rem; }
+        .styled-table td { text-align: center; color: #334155; }
+        .styled-table td:first-child { text-align: left; font-weight: 500; }
+
+        /* Sidebar gradient */
+        .sidebar-bg {
+            background: linear-gradient(180deg, #5b21b6 0%, #4c1d95 100%);
+        }
+        
+        /* Certificate Pattern */
+        .cert-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#f1f5f9 2px, transparent 2px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans h-screen w-screen overflow-hidden flex flex-col md:flex-row">
+
+    <!-- Sidebar -->
+    <aside class="w-full md:w-[260px] sidebar-bg shadow-2xl flex flex-col z-20 h-auto md:h-full shrink-0 relative">
+        <!-- Logo & Header -->
+        <div class="p-6 text-white flex flex-col items-center justify-center text-center mt-4">
+            <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center text-3xl font-bold shadow-inner mb-4 backdrop-blur-sm border border-white/20">
+                <i class="fa-solid fa-earth-asia"></i>
+            </div>
+            <h2 class="text-xs font-semibold opacity-80 uppercase tracking-widest mb-1" id="course-name">Môn học</h2>
+            <h1 class="text-lg font-bold leading-tight" id="lesson-name">Tên bài học</h1>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden p-4 w-full bg-black/10 text-white font-semibold flex justify-between items-center border-t border-white/10">
+            <span>Danh mục</span>
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Navigation Menu -->
+        <nav id="nav-menu" class="hidden md:flex flex-col flex-1 overflow-y-auto py-2 px-3 space-y-1 mt-4">
+            <button onclick="navigate('home')" class="nav-btn w-full flex items-center px-4 py-3.5 text-left rounded-xl transition-all text-white/70 hover:bg-white/10 hover:text-white font-medium active-nav" data-target="home">
+                <i class="fa-solid fa-house w-6 text-center mr-3 text-lg"></i> Trang chủ
+            </button>
+            <button onclick="navigate('lesson')" class="nav-btn w-full flex items-center px-4 py-3.5 text-left rounded-xl transition-all text-white/70 hover:bg-white/10 hover:text-white font-medium" data-target="lesson">
+                <i class="fa-solid fa-book-open w-6 text-center mr-3 text-lg"></i> Không gian bài học
+            </button>
+            <button onclick="navigate('keywords')" class="nav-btn w-full flex items-center px-4 py-3.5 text-left rounded-xl transition-all text-white/70 hover:bg-white/10 hover:text-white font-medium" data-target="keywords">
+                <i class="fa-solid fa-tags w-6 text-center mr-3 text-lg"></i> Hệ thống từ khóa
+            </button>
+            <button onclick="navigate('practice')" class="nav-btn w-full flex items-center px-4 py-3.5 text-left rounded-xl transition-all text-white/70 hover:bg-white/10 hover:text-white font-medium" data-target="practice">
+                <i class="fa-solid fa-pen-to-square w-6 text-center mr-3 text-lg"></i> Không gian luyện tập
+            </button>
+            <button onclick="navigate('certificate')" id="nav-cert-btn" class="nav-btn hidden w-full flex items-center px-4 py-3.5 text-left rounded-xl transition-all text-yellow-300 hover:bg-white/10 font-medium" data-target="certificate">
+                <i class="fa-solid fa-award w-6 text-center mr-3 text-lg"></i> Chứng nhận
+            </button>
+        </nav>
+
+        <!-- Bottom Controls -->
+        <div class="hidden md:flex p-4 mt-auto justify-between items-center space-x-2 border-t border-white/10">
+            <button onclick="toggleAudio()" class="w-10 h-10 rounded-full bg-white/10 text-white hover:bg-white hover:text-primary-800 transition-colors flex items-center justify-center" title="Âm thanh">
+                <i class="fa-solid fa-volume-high" id="audio-icon"></i>
+            </button>
+            <button onclick="toggleFullScreen()" class="w-10 h-10 rounded-full bg-white/10 text-white hover:bg-white hover:text-primary-800 transition-colors flex items-center justify-center" title="Toàn màn hình">
+                <i class="fa-solid fa-expand" id="fullscreen-icon"></i>
+            </button>
+            <button onclick="openTeacherLogin()" class="flex-1 py-2 rounded-full bg-white/10 text-white hover:bg-white hover:text-primary-800 transition-colors flex items-center justify-center font-bold text-sm" title="Khu vực Giáo viên">
+                GV
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto relative bg-[#f8fafc]">
+        
+        <!-- Top Bar for Context (Mobile) -->
+        <div class="md:hidden bg-primary-800 text-white p-3 flex justify-between items-center shadow-md z-10 relative shrink-0">
+            <h1 class="font-bold truncate text-sm flex-1 mr-2" id="mobile-lesson-name">Tên bài học</h1>
+            <div class="flex items-center space-x-2 shrink-0">
+                <button onclick="openTeacherLogin()" class="px-3 py-1.5 rounded-full bg-white/20 text-white hover:bg-white hover:text-primary-800 transition-colors text-xs font-bold" title="Khu vực Giáo viên">GV</button>
+                <button onclick="toggleAudio()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center"><i class="fa-solid fa-volume-high" id="mobile-audio-icon"></i></button>
+            </div>
+        </div>
+
+        <!-- Section: Home -->
+        <section id="sec-home" class="view-section w-full h-full flex flex-col items-center justify-center p-4 md:p-12 relative overflow-hidden">
+            <!-- Decorative background elements -->
+            <div class="absolute top-[-10%] left-[-10%] w-64 md:w-96 h-64 md:h-96 bg-primary-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
+            <div class="absolute top-[20%] right-[-10%] w-64 md:w-96 h-64 md:h-96 bg-secondary-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+            
+            <div class="z-10 text-center max-w-4xl animate-zoom-in bg-white/60 backdrop-blur-md p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-xl border border-white mx-4 md:mx-0">
+                <span class="inline-block py-1 px-3 md:py-1.5 md:px-4 rounded-full bg-primary-100 text-primary-800 font-bold text-xs md:text-sm mb-4 md:mb-6 shadow-sm tracking-wide" id="home-subtitle">Chương 1</span>
+                <h1 class="text-3xl md:text-5xl lg:text-7xl font-extrabold text-gray-900 mb-4 md:mb-6 drop-shadow-sm leading-tight tracking-tight" id="home-title">Tên Bài Học</h1>
+                <p class="text-base md:text-xl text-gray-600 mb-6 md:mb-10 leading-relaxed max-w-2xl mx-auto" id="home-desc">Mô tả bài học</p>
+                
+                <button onclick="navigate('lesson')" class="group relative inline-flex items-center justify-center px-6 py-3 md:px-10 md:py-5 text-base md:text-xl font-bold text-white transition-all duration-300 bg-primary-600 rounded-full hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-500/50 hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-primary-300">
+                    BẮT ĐẦU BÀI HỌC
+                    <i class="fa-solid fa-arrow-right ml-2 md:ml-3 group-hover:translate-x-2 transition-transform"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Section: Lesson Space -->
+        <section id="sec-lesson" class="view-section hidden w-full min-h-full p-6 md:p-10">
+            <div class="max-w-5xl mx-auto flex flex-col min-h-full">
+                <header class="mb-10 text-center animate-slide-up bg-white p-6 rounded-2xl shadow-sm border border-gray-100 shrink-0">
+                    <h2 class="text-3xl font-extrabold text-primary-800 mb-2 uppercase tracking-wide">Không Gian Bài Học</h2>
+                    <p class="text-gray-500">Khám phá các kiến thức trọng tâm của bài học</p>
+                </header>
+                <div id="lesson-content-container" class="space-y-6 flex-1">
+                    <!-- Cards injected here via JS -->
+                </div>
+                
+                <!-- Nút chuyển tiếp sang Hệ thống từ khóa -->
+                <div class="mt-8 pt-6 border-t border-gray-200 flex justify-center md:justify-end pb-8 shrink-0 animate-slide-up animation-delay-2000">
+                    <button onclick="navigate('keywords')" class="group relative inline-flex items-center justify-center px-6 py-3.5 md:px-8 md:py-4 text-sm md:text-base font-bold text-white transition-all duration-300 bg-primary-600 rounded-full hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-500/50 hover:-translate-y-1 focus:outline-none">
+                        TIẾP THEO: HỆ THỐNG TỪ KHÓA
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Keywords System -->
+        <section id="sec-keywords" class="view-section hidden w-full min-h-full p-6 md:p-10">
+            <div class="max-w-6xl mx-auto flex flex-col min-h-full">
+                <header class="mb-10 text-center animate-slide-up bg-white p-6 rounded-2xl shadow-sm border border-gray-100 shrink-0">
+                    <h2 class="text-3xl font-extrabold text-primary-800 mb-2 uppercase tracking-wide">Hệ Thống Từ Khóa</h2>
+                    <p class="text-gray-500">Chạm hoặc nhấp vào từng thẻ để xem chi tiết</p>
+                </header>
+                <div id="keywords-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 perspective-1000 flex-1">
+                    <!-- Keyword Cards injected here via JS -->
+                </div>
+
+                <!-- Nút chuyển tiếp sang Luyện tập -->
+                <div class="mt-8 pt-6 border-t border-gray-200 flex justify-center md:justify-end pb-8 shrink-0 animate-slide-up animation-delay-2000">
+                    <button onclick="navigate('practice')" class="group relative inline-flex items-center justify-center px-6 py-3.5 md:px-8 md:py-4 text-sm md:text-base font-bold text-white transition-all duration-300 bg-primary-600 rounded-full hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-500/50 hover:-translate-y-1 focus:outline-none">
+                        TIẾP THEO: KHÔNG GIAN LUYỆN TẬP
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Practice Space -->
+        <section id="sec-practice" class="view-section hidden w-full h-full p-3 md:p-6 flex-col">
+            
+            <div class="flex flex-col lg:flex-row gap-4 md:gap-6 h-full max-w-7xl mx-auto w-full">
+                
+                <!-- Left Nav Sidebar for Practice -->
+                <div class="w-full lg:w-80 bg-white rounded-2xl shadow-md border border-gray-200 flex flex-col h-auto max-h-[35vh] lg:max-h-none lg:h-[calc(100vh-3rem)] overflow-y-auto shrink-0 z-10">
+                    <div class="p-3 md:p-5 border-b border-gray-100 bg-gray-50 rounded-t-2xl sticky top-0 z-20">
+                        <h2 class="text-lg md:text-xl font-bold text-primary-800 flex items-center justify-between">
+                            <span>Luyện Tập</span>
+                            <div class="text-sm font-semibold bg-primary-100 text-primary-700 px-3 py-1 rounded-full">
+                                ĐIỂM: <span id="user-score-display">0</span>
+                            </div>
+                        </h2>
+                    </div>
+                    
+                    <div class="p-4 space-y-4 flex-1">
+                        <!-- Part I Nav -->
+                        <div class="practice-nav-group">
+                            <button onclick="togglePracNav('nav-group-1', 'btn-prac-1')" id="btn-prac-1" class="w-full flex justify-between items-center p-3 rounded-lg bg-primary-50 text-primary-800 font-bold hover:bg-primary-100 transition-colors">
+                                <span>Phần I - Trắc nghiệm (10)</span>
+                                <i class="fa-solid fa-chevron-down transition-transform rotate-180" id="icon-nav-group-1"></i>
+                            </button>
+                            <div id="nav-group-1" class="grid grid-cols-5 gap-2 mt-3 pl-1 pr-1 pb-2">
+                                <!-- MCQ grid items injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Part II Nav -->
+                        <div class="practice-nav-group">
+                            <button onclick="togglePracNav('nav-group-2', 'btn-prac-2')" id="btn-prac-2" class="w-full flex justify-between items-center p-3 rounded-lg text-gray-600 font-bold hover:bg-gray-100 transition-colors">
+                                <span>Phần II - Đúng/Sai (1)</span>
+                                <i class="fa-solid fa-chevron-down transition-transform" id="icon-nav-group-2"></i>
+                            </button>
+                            <div id="nav-group-2" class="hidden mt-3 pl-1 pr-1 pb-2">
+                                <button onclick="jumpToPracticeSection('tf', 0)" id="tf-nav-0" class="w-full p-2 text-left text-sm rounded-lg border hover:bg-gray-50 border-gray-200">Đoạn tư liệu 1</button>
+                            </div>
+                        </div>
+
+                        <!-- Part III Nav -->
+                        <div class="practice-nav-group">
+                            <button onclick="togglePracNav('nav-group-3', 'btn-prac-3')" id="btn-prac-3" class="w-full flex justify-between items-center p-3 rounded-lg text-gray-600 font-bold hover:bg-gray-100 transition-colors">
+                                <span>Phần III - Trả lời ngắn (4)</span>
+                                <i class="fa-solid fa-chevron-down transition-transform" id="icon-nav-group-3"></i>
+                            </button>
+                            <div id="nav-group-3" class="hidden grid grid-cols-4 gap-2 mt-3 pl-1 pr-1 pb-2">
+                                <!-- Short grid items injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 border-t border-gray-100 bg-gray-50 rounded-b-2xl mt-auto">
+                         <button onclick="finishPractice()" class="w-full py-2.5 md:py-3 bg-gradient-to-r from-green-500 to-green-600 text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:from-green-600 hover:to-green-700 transition-all flex justify-center items-center text-sm md:text-base">
+                            <i class="fa-solid fa-flag-checkered mr-2"></i> Nộp Bài & Xem Điểm
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Content Area (Questions) -->
+                <div class="flex-1 bg-white rounded-2xl shadow-md border border-gray-200 flex flex-col overflow-hidden relative min-h-[400px] md:min-h-[500px]">
+                    <!-- Header -->
+                    <div class="p-3 md:p-5 border-b border-gray-100 bg-white flex justify-between items-center sticky top-0 z-10">
+                        <h3 id="prac-header-title" class="text-base md:text-lg font-bold text-gray-800">Phần I - Trắc nghiệm 4 lựa chọn</h3>
+                        <span id="prac-header-progress" class="bg-primary-100 text-primary-800 font-bold px-3 py-1 md:px-4 md:py-1.5 rounded-full text-xs md:text-sm shrink-0 ml-2">Câu 1/10</span>
+                    </div>
+
+                    <!-- Scrollable Question Area -->
+                    <div class="flex-1 p-4 md:p-8 overflow-y-auto" id="prac-question-container">
+                        
+                        <!-- Container: MCQ -->
+                        <div id="container-mcq" class="w-full h-full flex flex-col">
+                            <h3 id="mcq-question-text" class="text-lg md:text-xl font-bold text-gray-900 mb-4 md:mb-8 leading-relaxed">Nội dung câu hỏi?</h3>
+                            <div id="mcq-options" class="space-y-3 md:space-y-4 mb-6">
+                                <!-- Options injected via JS -->
+                            </div>
+                            <div id="mcq-feedback" class="hidden mt-auto p-4 rounded-xl border border-gray-200 bg-gray-50"></div>
+                        </div>
+
+                        <!-- Container: TF -->
+                        <div id="container-tf" class="hidden w-full h-full flex-col">
+                            <div class="mb-6 bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                <h4 class="font-bold text-blue-900 mb-3 text-lg flex items-center"><i class="fa-solid fa-file-lines mr-2"></i>Đoạn tư liệu:</h4>
+                                <div id="tf-context" class="text-gray-800 text-sm md:text-base leading-relaxed"></div>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-6">Dựa vào đoạn tư liệu, hãy xác định các nhận định sau là Đúng hay Sai:</h3>
+                            <div id="tf-statements" class="space-y-6 flex-1">
+                                <!-- Statements injected via JS -->
+                            </div>
+                            <div class="mt-8 pt-4 border-t text-right">
+                                <button onclick="submitCurrentTf()" class="px-6 py-2.5 rounded-xl bg-primary-600 text-white font-bold hover:bg-primary-700 transition shadow-sm">
+                                    Kiểm tra đáp án
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Container: Short -->
+                        <div id="container-short" class="hidden w-full h-full flex-col">
+                            <h3 id="short-question-text" class="text-lg md:text-xl font-bold text-gray-900 mb-4 md:mb-8 leading-relaxed">Câu hỏi ngắn?</h3>
+                            <div class="mb-4 md:mb-6 flex-1">
+                                <input type="text" id="short-input" class="w-full px-4 py-3 md:px-5 md:py-4 rounded-xl border-2 border-gray-300 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 text-base md:text-lg transition-all" placeholder="Nhập câu trả lời của bạn vào đây...">
+                                <div id="short-feedback" class="hidden mt-4 p-4 rounded-xl border border-gray-200 bg-gray-50"></div>
+                            </div>
+                            <div class="mt-auto pt-4 border-t text-right">
+                                <button onclick="submitCurrentShort()" class="px-6 py-2.5 rounded-xl bg-primary-600 text-white font-bold hover:bg-primary-700 transition shadow-sm">
+                                    Kiểm tra đáp án
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom Controls -->
+                    <div class="p-3 md:p-5 border-t border-gray-100 bg-gray-50 flex justify-between items-center mt-auto">
+                        <button onclick="navPrac(-1)" class="px-3 py-2 md:px-5 md:py-2.5 rounded-lg bg-white border border-gray-300 text-gray-700 font-medium hover:bg-gray-100 transition shadow-sm flex items-center text-sm md:text-base">
+                            <i class="fa-solid fa-chevron-left md:mr-2"></i> <span class="hidden md:inline">Trước</span>
+                        </button>
+                        <button onclick="resetCurrentQuestion()" class="px-3 py-2 md:px-5 md:py-2.5 rounded-lg text-primary-600 font-medium hover:bg-primary-50 transition flex items-center text-sm md:text-base">
+                            <i class="fa-solid fa-rotate-right mr-1 md:mr-2"></i> Làm lại
+                        </button>
+                        <button onclick="navPrac(1)" class="px-3 py-2 md:px-5 md:py-2.5 rounded-lg bg-primary-600 text-white font-medium hover:bg-primary-700 transition shadow-sm flex items-center text-sm md:text-base">
+                            <span class="hidden md:inline">Tiếp</span> <i class="fa-solid fa-chevron-right md:ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section: Certificate -->
+        <section id="sec-certificate" class="view-section hidden w-full h-full p-4 md:p-12 flex flex-col items-center justify-center cert-pattern">
+            <div class="bg-white p-5 md:p-12 rounded-2xl md:rounded-3xl shadow-2xl border-4 border-double border-primary-200 max-w-3xl w-full text-center relative overflow-hidden mx-4 md:mx-0">
+                <!-- Ribbon decoration -->
+                <div class="absolute top-0 right-0 w-24 h-24 md:w-32 md:h-32 overflow-hidden">
+                    <div class="bg-yellow-400 text-yellow-900 font-bold py-1 px-8 rotate-45 transform origin-bottom-left absolute top-2 -right-10 md:top-4 md:-right-10 shadow-md text-xs md:text-base">THÀNH TÍCH</div>
+                </div>
+                
+                <i class="fa-solid fa-award text-5xl md:text-7xl text-yellow-500 mb-4 md:mb-6 drop-shadow-md"></i>
+                <h2 class="text-2xl md:text-4xl lg:text-5xl font-extrabold text-primary-900 mb-2 md:mb-4 font-serif">CHỨNG NHẬN HOÀN THÀNH</h2>
+                <p class="text-sm md:text-lg text-gray-600 mb-4 md:mb-8 uppercase tracking-widest" id="cert-course-name">Môn: Lịch sử và Địa lí 9</p>
+                
+                <div class="bg-gray-50 py-4 px-6 md:py-6 md:px-10 rounded-xl md:rounded-2xl inline-block mb-6 md:mb-8 border border-gray-100 shadow-inner w-full md:w-auto">
+                    <p class="text-gray-500 font-medium mb-1 md:mb-2 text-sm md:text-base">Đã xuất sắc hoàn thành bài học</p>
+                    <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4" id="cert-lesson-name">Bài 1: Dân tộc và dân số</h3>
+                    <div class="flex items-center justify-center space-x-6 border-t pt-3 md:pt-4">
+                        <div class="text-center">
+                            <p class="text-xs md:text-sm text-gray-500 uppercase">Điểm số</p>
+                            <p class="text-2xl md:text-3xl font-black text-primary-600" id="cert-score">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-sm md:text-base text-gray-600 italic mb-6 md:mb-10">Xin chúc mừng bạn đã nắm vững kiến thức trọng tâm của bài học này!</p>
+                
+                <div class="flex flex-col md:flex-row justify-center space-y-3 md:space-y-0 md:space-x-4">
+                    <button onclick="navigate('home')" class="px-6 py-2.5 md:px-8 md:py-3 rounded-xl bg-gray-200 text-gray-700 font-bold hover:bg-gray-300 transition text-sm md:text-base">Về trang chủ</button>
+                    <button onclick="window.print()" class="px-6 py-2.5 md:px-8 md:py-3 rounded-xl bg-primary-600 text-white font-bold hover:bg-primary-700 transition shadow-lg text-sm md:text-base">In chứng nhận</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Nhạc nền nhẹ nhàng (Chopin Nocturne) -->
+    <audio id="bg-music" loop>
+        <source src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Chopin_-_Nocturne_Op._9_No._2.ogg" type="audio/ogg">
+    </audio>
+
+    <!-- Modals -->
+    <!-- Global Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-gray-900/60 z-40 hidden backdrop-blur-sm transition-opacity" onclick="closeAllModals()"></div>
+
+    <!-- Custom Message Box -->
+    <div id="msg-box" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl z-50 w-11/12 max-w-md hidden scale-90 opacity-0 transition-all duration-300">
+        <div class="p-6 text-center">
+            <div id="msg-icon" class="w-16 h-16 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-info"></i>
+            </div>
+            <h3 id="msg-title" class="text-2xl font-bold text-gray-900 mb-2">Thông báo</h3>
+            <p id="msg-text" class="text-gray-600 mb-8 leading-relaxed">Nội dung thông báo.</p>
+            <button onclick="closeMsg()" class="w-full py-3.5 bg-primary-600 text-white rounded-xl font-bold hover:bg-primary-700 transition shadow-md">Đóng</button>
+        </div>
+    </div>
+
+    <!-- Keyword Detail Modal -->
+    <div id="keyword-modal" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl z-50 w-11/12 max-w-lg hidden flex-col overflow-hidden">
+        <div class="bg-primary-700 text-white p-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center"><i id="kw-modal-icon" class="text-xl"></i></div>
+                <h3 id="kw-modal-title" class="font-bold text-xl">Từ khóa</h3>
+            </div>
+            <button onclick="closeKeywordModal()" class="text-white/80 hover:text-white transition w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6 bg-gray-50">
+            <h4 class="font-bold text-primary-800 mb-3 text-sm uppercase tracking-wide border-b border-gray-200 pb-2">Khái niệm & Ghi nhớ</h4>
+            <p id="kw-modal-desc" class="text-gray-700 mb-6 leading-relaxed text-lg"></p>
+            <div id="kw-modal-img-container" class="rounded-xl overflow-hidden shadow-md hidden border border-gray-200 bg-white p-1">
+                <img id="kw-modal-img" src="" alt="Minh họa" class="w-full h-auto object-cover rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Login Modal -->
+    <div id="teacher-login-modal" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl z-50 w-11/12 max-w-sm hidden">
+        <div class="p-8 text-center">
+            <div class="w-16 h-16 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Xác thực Giáo viên</h3>
+            <p class="text-sm text-gray-500 mb-6">Mã PIN mặc định: 123456</p>
+            <input type="password" id="pin-input" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary-500 focus:ring-0 text-center text-2xl tracking-[0.5em] font-bold mb-6" placeholder="••••••" maxlength="6">
+            <div class="flex gap-3">
+                <button onclick="closeTeacherModal()" class="flex-1 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition">Hủy</button>
+                <button onclick="verifyPin()" class="flex-1 py-3 bg-primary-800 text-white rounded-xl font-bold hover:bg-primary-900 transition shadow-md">Đăng nhập</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA DEFINITION ---
+        const lessonData = {
+            course: "Lịch sử và Địa lí 9",
+            class: "Lớp 9",
+            lessonTitle: "Bài 1: Dân tộc và dân số",
+            description: "Chương 1: Địa lí dân cư Việt Nam. Tìm hiểu đặc điểm phân bố dân tộc, quy mô, gia tăng và cơ cấu dân số Việt Nam.",
+            content: [
+                {
+                    title: "1. Thành phần và phân bố các dân tộc",
+                    icon: "fa-users",
+                    points: [
+                        "<b>Cơ cấu:</b> Việt Nam có 54 dân tộc cùng sinh sống đoàn kết.",
+                        "<b>Người Kinh:</b> Chiếm ~85% dân số (2024), tập trung ở đồng bằng, ven biển và trung du.",
+                        "<b>Dân tộc thiểu số:</b> Chiếm ~15% dân số (2024), cư trú chủ yếu ở vùng đồi núi và cao nguyên (Tây Bắc, Tây Nguyên...).",
+                        "<b>Sự thay đổi:</b> Phạm vi cư trú ngày càng mở rộng, phân bố đan xen giữa các dân tộc."
+                    ]
+                },
+                {
+                    title: "2. Quy mô và gia tăng dân số",
+                    icon: "fa-chart-line",
+                    points: [
+                        "<b>Quy mô:</b> Dân số đông (101,3 triệu người năm 2024), đứng thứ 16 thế giới và thứ 3 Đông Nam Á.",
+                        "<b>Gia tăng:</b> Tỉ lệ gia tăng dân số có xu hướng giảm nhưng quy mô vẫn tăng (khoảng 1 triệu người/năm)."
+                    ]
+                },
+                {
+                    title: "3. Cơ cấu dân số",
+                    icon: "fa-person-half-dress",
+                    points: [
+                        "<b>Cơ cấu tuổi:</b> Đang có sự biến đổi từ cơ cấu dân số trẻ sang xu hướng <b>già hóa dân số</b> (Tỉ lệ dưới 15 tuổi giảm, trên 65 tuổi tăng).",
+                        "<b>Cơ cấu giới tính:</b> Tỉ số giới tính đang thay đổi và tiến tới mức khá cân bằng (99,6 nam/100 nữ năm 2024)."
+                    ]
+                }
+            ],
+            keywords: [
+                {
+                    term: "Người Kinh",
+                    icon: "fa-user-group",
+                    desc: "Dân tộc chiếm đa số (khoảng 85%), phân bố chủ yếu ở đồng bằng, trung du và ven biển.",
+                    img: "https://placehold.co/400x200/6d28d9/ffffff?text=Ng%C6%B0%E1%BB%9Di+Kinh"
+                },
+                {
+                    term: "Dân tộc thiểu số",
+                    icon: "fa-mountain",
+                    desc: "Chiếm khoảng 15% dân số, gồm 53 dân tộc cư trú chủ yếu ở vùng đồi núi và cao nguyên.",
+                    img: "https://placehold.co/400x200/6d28d9/ffffff?text=D%C3%A2n+t%E1%BB%99c+thi%E1%BB%83u+s%E1%BB%91"
+                },
+                {
+                    term: "Quy mô dân số",
+                    icon: "fa-users-rays",
+                    desc: "Tổng số dân sinh sống trên một lãnh thổ nhất định. Việt Nam có quy mô dân số đông (101,3 triệu - 2024).",
+                    img: ""
+                },
+                {
+                    term: "Già hóa dân số",
+                    icon: "fa-person-cane",
+                    desc: "Hiện tượng tỉ lệ người già (trên 65 tuổi) tăng lên và tỉ lệ trẻ em (dưới 15 tuổi) giảm đi trong tổng dân số.",
+                    img: ""
+                },
+                {
+                    term: "Tỉ số giới tính",
+                    icon: "fa-venus-mars",
+                    desc: "Số nam giới trên 100 nữ giới. Tỉ số này ở nước ta đang tiến tới mức khá cân bằng.",
+                    img: ""
+                }
+            ],
+            quiz: {
+                mcq: [
+                    { q: "Năm 2024, người Kinh chiếm tỉ lệ khoảng bao nhiêu phần trăm trong tổng số dân nước ta?", options: ["15%", "54%", "85%", "99%"], answer: 2, exp: "Người Kinh chiếm khoảng 85% tổng số dân." },
+                    { q: "Dân tộc Khơ-me và Hoa cư trú nhiều ở khu vực nào sau đây?", options: ["Vùng Duyên hải Nam Trung Bộ.", "Vùng Tây Nguyên.", "Vùng đồi núi và cao nguyên.", "Vùng Đồng bằng sông Cửu Long."], answer: 3, exp: "Dân tộc Khơ-me, Hoa tập trung nhiều ở ĐBSCL và ven biển phía Nam." },
+                    { q: "Năm 2024, số dân nước ta là bao nhiêu triệu người?", options: ["76,5 triệu", "86,0 triệu", "96,5 triệu", "101,3 triệu"], answer: 3, exp: "Theo thống kê, năm 2024 số dân là 101,3 triệu người." },
+                    { q: "Năm 2024, tỉ số giới tính của dân số nước ta là", options: ["96,4 nam/100 nữ.", "97,8 nam/100 nữ.", "99,1 nam/100 nữ.", "99,6 nam/100 nữ."], answer: 3, exp: "Tỉ số giới tính tiến tới cân bằng: 99,6 nam/100 nữ." },
+                    { q: "Đặc điểm nổi bật nhất trong sự phân bố các dân tộc ở Việt Nam hiện nay là gì?", options: ["Các dân tộc sinh sống biệt lập.", "Phạm vi cư trú mở rộng, phân bố đan xen.", "Chỉ tập trung ở Đồng bằng sông Cửu Long.", "Người Kinh chỉ sống ở vùng đồi núi."], answer: 1, exp: "Phân bố ngày càng đan xen và mở rộng." },
+                    { q: "Nhận xét nào sau đây đúng với sự gia tăng dân số nước ta?", options: ["Quy mô giảm, tỉ lệ gia tăng tăng.", "Tỉ lệ gia tăng giảm, quy mô dân số vẫn tăng.", "Mỗi năm giảm 1 triệu người.", "Không có sự thay đổi."], answer: 1, exp: "Dù tỉ lệ gia tăng giảm nhưng quy mô lớn nên mỗi năm vẫn tăng ~1 triệu người." },
+                    { q: "Cơ cấu dân số theo nhóm tuổi ở nước ta hiện nay đang có xu hướng", options: ["trẻ hoá.", "ổn định.", "già hoá.", "giảm thọ."], answer: 2, exp: "Tỉ lệ nhóm dưới 15 tuổi giảm, trên 65 tuổi tăng dẫn đến xu hướng già hóa." },
+                    { q: "So với năm 1999 (76,5 triệu), dân số năm 2024 (101,3 triệu) đã tăng bao nhiêu?", options: ["24,8 triệu", "10,5 triệu", "15,3 triệu", "9,5 triệu"], answer: 0, exp: "101,3 - 76,5 = 24,8 triệu người." },
+                    { q: "Từ 1999 đến 2024, sự thay đổi tỉ số giới tính nước ta thể hiện:", options: ["Giảm liên tục.", "Tăng liên tục tiến tới khá cân bằng.", "Luôn trên 100 nam.", "Không thay đổi."], answer: 1, exp: "Từ 96.4 (1999) lên 99.6 (2024)." },
+                    { q: "Tỉ trọng nhóm tuổi ngoài độ tuổi lao động (<15 tuổi và >65 tuổi) năm 2024 (23,3% và 9,3%) là bao nhiêu?", options: ["23,3%", "32,6%", "67,4%", "90,7%"], answer: 1, exp: "23.3% + 9.3% = 32.6%." }
+                ],
+                tf: {
+                    context: `
+                    <div class="overflow-x-auto">
+                        <table class="styled-table text-sm">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" class="bg-primary-800">Nhóm tuổi</th>
+                                    <th colspan="4">Năm (%)</th>
+                                </tr>
+                                <tr>
+                                    <th>1999</th>
+                                    <th>2009</th>
+                                    <th>2019</th>
+                                    <th>2024</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dưới 15 tuổi</td>
+                                    <td>33,1</td>
+                                    <td>24,5</td>
+                                    <td>24,3</td>
+                                    <td>23,3</td>
+                                </tr>
+                                <tr>
+                                    <td>Từ 15 đến 64 tuổi</td>
+                                    <td>61,1</td>
+                                    <td>69,1</td>
+                                    <td>68,0</td>
+                                    <td>67,4</td>
+                                </tr>
+                                <tr>
+                                    <td>Từ 65 tuổi trở lên</td>
+                                    <td>5,8</td>
+                                    <td>6,4</td>
+                                    <td>7,7</td>
+                                    <td>9,3</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-xs text-gray-500 italic mt-1 text-center">Bảng 1.2: Cơ cấu dân số theo nhóm tuổi của nước ta giai đoạn 1999 - 2024</p>
+                    </div>
+                    `,
+                    statements: [
+                        { text: "a) Tỉ trọng nhóm tuổi dưới 15 tuổi có xu hướng giảm liên tục từ năm 1999 đến năm 2024.", ans: true, exp: "Giảm từ 33.1% xuống 23.3%." },
+                        { text: "b) Tỉ trọng nhóm tuổi từ 15 đến 64 tuổi tăng liên tục không ngừng qua tất cả các năm.", ans: false, exp: "Tăng lên 69.1% (2009) rồi giảm xuống 67.4% (2024)." },
+                        { text: "c) Cơ cấu dân số nước ta đang có xu hướng già hoá.", ans: true, exp: "Nhóm trẻ giảm, nhóm già tăng." },
+                        { text: "d) Năm 2024, nước ta đã chính thức bước vào giai đoạn 'dân số già' (>14% người già).", ans: false, exp: "Năm 2024 tỉ lệ người già mới đạt 9.3%, đang trong giai đoạn già hóa, chưa phải dân số già." }
+                    ]
+                },
+                short: [
+                    { q: "Năm 2024 quy mô dân số nước ta đứng thứ mấy trong khu vực Đông Nam Á?", ans: "3", exp: "Đứng thứ 3 Đông Nam Á (sau Indonesia và Philippines)." },
+                    { q: "Tính mức tăng dân số từ 2019 (96,5 triệu) đến 2024 (101,3 triệu). (Đơn vị: triệu người)", ans: "4.8", exp: "101.3 - 96.5 = 4.8" },
+                    { q: "Tổng tỉ trọng dân số phụ thuộc (<15 và >65) năm 1999 là bao nhiêu %? (33,1% và 5,8%)", ans: "38.9", exp: "33.1 + 5.8 = 38.9" },
+                    { q: "Dân tộc nào có dân số đông nhất ở nước ta hiện nay?", ans: "Kinh", exp: "Dân tộc Kinh chiếm khoảng 85% tổng số dân, là dân tộc đông nhất nước ta." }
+                ]
+            }
+        };
+
+        // --- GLOBAL VARIABLES & STATE ---
+        let currentSection = 'home';
+        let isAudioOn = true; // Default on for feedback
+        
+        // Practice State
+        let pracState = {
+            mcq: { ans: new Array(lessonData.quiz.mcq.length).fill(null), points: 0 },
+            tf: { ans: new Array(lessonData.quiz.tf.statements.length).fill(null), completed: false, points: 0 },
+            short: { ans: new Array(lessonData.quiz.short.length).fill(null), completed: new Array(lessonData.quiz.short.length).fill(false), points: 0 }
+        };
+        
+        let activePracPart = 'mcq'; // 'mcq', 'tf', 'short'
+        let activePracIndex = 0;
+        let totalScore = 0;
+        const maxScore = lessonData.quiz.mcq.length * 10 + lessonData.quiz.tf.statements.length * 10 + lessonData.quiz.short.length * 10;
+
+        // --- INITIALIZATION ---
+        window.onload = () => {
+            initUI();
+            renderLessonContent();
+            renderKeywords();
+            initPractice();
+            updateScoreDisplay();
+            
+            // Sync mobile/desktop audio icon
+            const iconClass = isAudioOn ? 'fa-volume-high' : 'fa-volume-xmark';
+            document.getElementById('audio-icon').className = `fa-solid ${iconClass}`;
+            document.getElementById('mobile-audio-icon').className = `fa-solid ${iconClass}`;
+            
+            // Mobile Menu
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                const nav = document.getElementById('nav-menu');
+                nav.classList.toggle('hidden');
+                nav.classList.toggle('flex');
+            });
+
+            // Tự động bật nhạc nền khi người dùng tương tác lần đầu để trình duyệt không chặn
+            document.body.addEventListener('click', function startAudio() {
+                if(isAudioOn) {
+                    const bgMusic = document.getElementById('bg-music');
+                    if(bgMusic && bgMusic.paused) {
+                        bgMusic.volume = 0.15; // Âm lượng nhỏ, nhẹ nhàng
+                        bgMusic.play().catch(e => console.log("Trình duyệt chặn autoplay", e));
+                    }
+                }
+                document.body.removeEventListener('click', startAudio);
+            }, {once: true});
+        };
+
+        function initUI() {
+            document.getElementById('course-name').innerText = lessonData.course;
+            document.getElementById('lesson-name').innerText = lessonData.lessonTitle;
+            document.getElementById('mobile-lesson-name').innerText = lessonData.lessonTitle;
+            document.getElementById('home-title').innerText = lessonData.lessonTitle;
+            document.getElementById('home-desc').innerText = lessonData.description;
+            
+            document.getElementById('cert-course-name').innerText = `Môn: ${lessonData.course}`;
+            document.getElementById('cert-lesson-name').innerText = lessonData.lessonTitle;
+        }
+
+        // --- NAVIGATION ---
+        function navigate(section) {
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('flex'); 
+            });
+            
+            // Show target
+            const target = document.getElementById('sec-' + section);
+            target.classList.remove('hidden');
+            if(section === 'home' || section === 'practice' || section === 'certificate') target.classList.add('flex');
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.id !== 'nav-cert-btn') {
+                    btn.classList.remove('active-nav', 'bg-white/10', 'text-white');
+                    btn.classList.add('text-white/70');
+                    if(btn.dataset.target === section) {
+                        btn.classList.add('active-nav', 'bg-white/10', 'text-white');
+                        btn.classList.remove('text-white/70');
+                    }
+                }
+            });
+
+            if(window.innerWidth < 768) {
+                document.getElementById('nav-menu').classList.add('hidden');
+                document.getElementById('nav-menu').classList.remove('flex');
+            }
+
+            currentSection = section;
+        }
+
+        // --- RENDER FUNCTIONS ---
+        function renderLessonContent() {
+            const container = document.getElementById('lesson-content-container');
+            let html = '';
+            
+            lessonData.content.forEach((block, index) => {
+                let pointsHtml = block.points.map(p => `<li class="mb-2 md:mb-3 pl-3 md:pl-4 border-l-4 border-primary-400 text-gray-700 leading-relaxed text-sm md:text-base">${p}</li>`).join('');
+                
+                html += `
+                <div class="bg-white rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center gap-3 md:gap-5 cursor-pointer group" onclick="toggleCard('lesson-card-${index}')">
+                        <div class="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-primary-100 text-primary-600 flex items-center justify-center text-lg md:text-2xl shrink-0 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid ${block.icon}"></i>
+                        </div>
+                        <h3 class="text-lg md:text-2xl font-bold text-gray-800 flex-1 group-hover:text-primary-700 transition-colors">${block.title}</h3>
+                        <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-primary-50 transition-colors shrink-0">
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-primary-500 transition-transform text-base md:text-lg" id="lesson-card-${index}-icon"></i>
+                        </div>
+                    </div>
+                    <div id="lesson-card-${index}" class="mt-4 md:mt-6 hidden overflow-hidden transition-all">
+                        <ul class="list-none ml-2 md:ml-16">${pointsHtml}</ul>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function toggleCard(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                el.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function renderKeywords() {
+            const grid = document.getElementById('keywords-grid');
+            let html = '';
+            
+            lessonData.keywords.forEach((kw, index) => {
+                html += `
+                <div class="bg-white rounded-2xl md:rounded-3xl shadow-sm border border-gray-100 p-4 md:p-8 flex flex-col items-center justify-center text-center cursor-pointer hover:-translate-y-2 md:hover:-translate-y-3 hover:shadow-xl hover:border-primary-300 transition-all duration-300 group h-40 md:h-56 relative overflow-hidden" onclick="openKeyword(${index})">
+                    <div class="absolute top-0 right-0 w-12 h-12 md:w-16 md:h-16 bg-primary-50 rounded-bl-full -z-10 group-hover:bg-primary-100 transition-colors"></div>
+                    <div class="w-14 h-14 md:w-20 md:h-20 rounded-full bg-primary-50 text-primary-500 flex items-center justify-center text-xl md:text-3xl mb-3 md:mb-5 group-hover:bg-primary-600 group-hover:text-white group-hover:scale-110 transition-all shadow-inner shrink-0">
+                        <i class="fa-solid ${kw.icon}"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 text-sm md:text-lg group-hover:text-primary-700 transition-colors">${kw.term}</h4>
+                    <span class="text-[10px] md:text-xs text-gray-400 mt-1 md:mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Chạm để xem</span>
+                </div>`;
+            });
+            grid.innerHTML = html;
+        }
+
+        function openKeyword(index) {
+            const kw = lessonData.keywords[index];
+            document.getElementById('kw-modal-icon').className = `fa-solid ${kw.icon}`;
+            document.getElementById('kw-modal-title').innerText = kw.term;
+            document.getElementById('kw-modal-desc').innerText = kw.desc;
+            
+            const imgContainer = document.getElementById('kw-modal-img-container');
+            const imgEl = document.getElementById('kw-modal-img');
+            
+            if(kw.img) {
+                imgEl.src = kw.img;
+                imgContainer.classList.remove('hidden');
+            } else {
+                imgContainer.classList.add('hidden');
+            }
+            
+            showModal('keyword-modal');
+        }
+
+        function closeKeywordModal() { hideModal('keyword-modal'); }
+
+        // --- AUDIO ---
+        function toggleAudio() {
+            isAudioOn = !isAudioOn;
+            const iconClass = isAudioOn ? 'fa-volume-high' : 'fa-volume-xmark';
+            document.getElementById('audio-icon').className = `fa-solid ${iconClass}`;
+            document.getElementById('mobile-audio-icon').className = `fa-solid ${iconClass}`;
+            
+            const bgMusic = document.getElementById('bg-music');
+            if(isAudioOn) {
+                bgMusic.volume = 0.15;
+                bgMusic.play().catch(e => {});
+                playSound(880, 'sine', 0.1); // test beep
+            } else {
+                bgMusic.pause();
+            }
+        }
+
+        function playSound(freq, type, duration, vol=0.5) {
+            if(!isAudioOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                if(duration > 0.2) osc.frequency.exponentialRampToValueAtTime(freq*2, ctx.currentTime + duration);
+                
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch(e) {}
+        }
+        
+        function playCorrect() { playSound(600, 'sine', 0.3, 0.4); setTimeout(() => playSound(880, 'sine', 0.4, 0.5), 100); }
+        function playIncorrect() { playSound(300, 'triangle', 0.4, 0.5); }
+
+        // --- PRACTICE SYSTEM ---
+        
+        function togglePracNav(groupId, btnId) {
+            const group = document.getElementById(groupId);
+            const icon = document.getElementById('icon-' + groupId);
+            const btn = document.getElementById(btnId);
+            
+            // Reset all buttons visual
+            document.querySelectorAll('.practice-nav-group button:first-child').forEach(b => {
+                b.classList.remove('bg-primary-50', 'text-primary-800');
+                b.classList.add('text-gray-600');
+            });
+            
+            if(group.classList.contains('hidden')) {
+                // Hide others
+                document.getElementById('nav-group-1').classList.add('hidden');
+                document.getElementById('nav-group-2').classList.add('hidden');
+                document.getElementById('nav-group-3').classList.add('hidden');
+                document.getElementById('icon-nav-group-1').classList.remove('rotate-180');
+                document.getElementById('icon-nav-group-2').classList.remove('rotate-180');
+                document.getElementById('icon-nav-group-3').classList.remove('rotate-180');
+                
+                // Show current
+                group.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+                btn.classList.add('bg-primary-50', 'text-primary-800');
+                btn.classList.remove('text-gray-600');
+                
+                // Set active part based on group
+                if(groupId === 'nav-group-1') activePracPart = 'mcq';
+                if(groupId === 'nav-group-2') activePracPart = 'tf';
+                if(groupId === 'nav-group-3') activePracPart = 'short';
+                
+                activePracIndex = 0;
+                renderPracticeView();
+            }
+        }
+
+        function initPractice() {
+            // Render Nav Grids
+            const grid1 = document.getElementById('nav-group-1');
+            grid1.innerHTML = lessonData.quiz.mcq.map((_, i) => `<button onclick="jumpToPracticeSection('mcq', ${i})" id="nav-mcq-${i}" class="w-full aspect-square rounded-lg font-bold text-sm bg-white border-2 border-gray-200 text-gray-500 hover:border-primary-400 transition-colors shadow-sm flex items-center justify-center">${i+1}</button>`).join('');
+            
+            const grid3 = document.getElementById('nav-group-3');
+            grid3.innerHTML = lessonData.quiz.short.map((_, i) => `<button onclick="jumpToPracticeSection('short', ${i})" id="nav-short-${i}" class="w-full p-2 rounded-lg font-bold text-sm bg-white border-2 border-gray-200 text-gray-500 hover:border-primary-400 transition-colors shadow-sm text-center">Câu ${i+1}</button>`).join('');
+
+            // T/F setup
+            document.getElementById('tf-context').innerHTML = lessonData.quiz.tf.context;
+
+            renderPracticeView();
+        }
+
+        function jumpToPracticeSection(part, index) {
+            activePracPart = part;
+            activePracIndex = index;
+            
+            // Ensure correct nav group is open visually without triggering toggle logic twice
+            let targetGroup = '';
+            if(part === 'mcq') targetGroup = 'nav-group-1';
+            if(part === 'tf') targetGroup = 'nav-group-2';
+            if(part === 'short') targetGroup = 'nav-group-3';
+            
+            if(document.getElementById(targetGroup).classList.contains('hidden')) {
+                togglePracNav(targetGroup, targetGroup.replace('nav-group-', 'btn-prac-'));
+            } else {
+                renderPracticeView(); // Just update right side if already open
+            }
+
+            // Scroll to question area on mobile devices when nav button is clicked
+            if (window.innerWidth < 1024) {
+                const qContainer = document.getElementById('prac-question-container');
+                if(qContainer) {
+                    qContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        function renderPracticeView() {
+            // Ẩn tất cả các phần
+            document.getElementById('container-mcq').classList.add('hidden');
+            document.getElementById('container-mcq').classList.remove('flex');
+            document.getElementById('container-tf').classList.add('hidden');
+            document.getElementById('container-tf').classList.remove('flex');
+            document.getElementById('container-short').classList.add('hidden');
+            document.getElementById('container-short').classList.remove('flex');
+
+            const headerTitle = document.getElementById('prac-header-title');
+            const headerProgress = document.getElementById('prac-header-progress');
+
+            // Hiển thị phần đang được chọn
+            if (activePracPart === 'mcq') {
+                document.getElementById('container-mcq').classList.remove('hidden');
+                document.getElementById('container-mcq').classList.add('flex');
+                headerTitle.innerText = "Phần I - Trắc nghiệm 4 lựa chọn";
+                headerProgress.innerText = `Câu ${activePracIndex + 1}/${lessonData.quiz.mcq.length}`;
+                renderMcqQuestion();
+            } else if (activePracPart === 'tf') {
+                document.getElementById('container-tf').classList.remove('hidden');
+                document.getElementById('container-tf').classList.add('flex');
+                headerTitle.innerText = "Phần II - Trắc nghiệm Đúng/Sai";
+                headerProgress.innerText = `Đoạn 1/1`;
+                renderTfQuestion();
+            } else if (activePracPart === 'short') {
+                document.getElementById('container-short').classList.remove('hidden');
+                document.getElementById('container-short').classList.add('flex');
+                headerTitle.innerText = "Phần III - Trả lời ngắn";
+                headerProgress.innerText = `Câu ${activePracIndex + 1}/${lessonData.quiz.short.length}`;
+                renderShortQuestion();
+            }
+        }
+
+        // --- MCQ LOGIC ---
+        function renderMcqQuestion() {
+            const q = lessonData.quiz.mcq[activePracIndex];
+            document.getElementById('mcq-question-text').className = "text-lg md:text-xl font-bold text-gray-900 mb-4 md:mb-8 leading-relaxed";
+            document.getElementById('mcq-question-text').innerText = q.q;
+            
+            const optContainer = document.getElementById('mcq-options');
+            let optHtml = '';
+            const labels = ['A', 'B', 'C', 'D'];
+            const userAns = pracState.mcq.ans[activePracIndex];
+            
+            q.options.forEach((opt, i) => {
+                let isSelected = userAns === i;
+                let bgClass = isSelected ? 'bg-primary-50 border-primary-500 ring-2 ring-primary-200' : 'bg-white border-gray-200 hover:border-primary-400 hover:bg-gray-50 hover:shadow-sm';
+                let dotClass = isSelected ? 'bg-primary-600 text-white border-primary-600' : 'bg-white border-gray-300 text-gray-500 group-hover:border-primary-500';
+                
+                optHtml += `
+                <button onclick="selectMcq(${i})" class="w-full text-left p-3 md:p-5 rounded-xl md:rounded-2xl border-2 transition-all flex items-center group ${bgClass}" ${userAns !== null ? 'disabled' : ''}>
+                    <span class="w-8 h-8 md:w-10 md:h-10 shrink-0 rounded-full border-2 flex items-center justify-center font-bold text-xs md:text-sm mr-3 md:mr-5 transition-colors ${dotClass}">${labels[i]}</span>
+                    <span class="flex-1 text-gray-800 font-medium text-base md:text-lg leading-snug">${opt}</span>
+                </button>`;
+            });
+            optContainer.innerHTML = optHtml;
+            showMcqFeedback();
+        }
+
+        function selectMcq(optIndex) {
+            if(pracState.mcq.ans[activePracIndex] !== null) return; 
+            pracState.mcq.ans[activePracIndex] = optIndex;
+            
+            const isCorrect = optIndex === lessonData.quiz.mcq[activePracIndex].answer;
+            
+            // Update points & style nav
+            const navBtn = document.getElementById(`nav-mcq-${activePracIndex}`);
+            if(isCorrect) {
+                pracState.mcq.points += 10;
+                playCorrect();
+                navBtn.className = `w-full aspect-square rounded-lg font-bold text-sm text-white transition shadow-sm flex items-center justify-center bg-green-500 border-green-600 ring-4 ring-green-200`;
+            } else {
+                playIncorrect();
+                navBtn.className = `w-full aspect-square rounded-lg font-bold text-sm text-white transition shadow-sm flex items-center justify-center bg-red-500 border-red-600 ring-4 ring-red-200`;
+            }
+            
+            updateScoreDisplay();
+            renderMcqQuestion(); // redraw
+        }
+
+        function showMcqFeedback() {
+            const feedbackBox = document.getElementById('mcq-feedback');
+            const userAns = pracState.mcq.ans[activePracIndex];
+            
+            if(userAns !== null) {
+                const isCorrect = userAns === lessonData.quiz.mcq[activePracIndex].answer;
+                feedbackBox.classList.remove('hidden');
+                if(isCorrect) {
+                    feedbackBox.className = 'mt-auto p-5 rounded-xl border-2 border-green-200 bg-green-50 text-green-900 animate-fade-in';
+                    feedbackBox.innerHTML = `<p class="font-bold text-lg mb-2 flex items-center"><i class="fa-solid fa-circle-check text-green-600 mr-2 text-xl"></i> Chính xác! (+10 điểm)</p>
+                                             <p class="text-green-800"><b>Giải thích:</b> ${lessonData.quiz.mcq[activePracIndex].exp}</p>`;
+                } else {
+                    feedbackBox.className = 'mt-auto p-5 rounded-xl border-2 border-red-200 bg-red-50 text-red-900 animate-fade-in';
+                    const correctLabel = ['A','B','C','D'][lessonData.quiz.mcq[activePracIndex].answer];
+                    feedbackBox.innerHTML = `<p class="font-bold text-lg mb-2 flex items-center"><i class="fa-solid fa-circle-xmark text-red-600 mr-2 text-xl"></i> Chưa đúng!</p>
+                                             <p class="text-red-800">Đáp án đúng là: <b>${correctLabel}</b>. <br><b>Giải thích:</b> ${lessonData.quiz.mcq[activePracIndex].exp}</p>`;
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+        }
+
+        // --- TF LOGIC ---
+        function renderTfQuestion() {
+            const container = document.getElementById('tf-statements');
+            let html = '';
+            
+            lessonData.quiz.tf.statements.forEach((st, i) => {
+                const ans = pracState.tf.ans[i];
+                const isSubmitted = pracState.tf.completed;
+                
+                let trueBg = ans === true ? 'bg-primary-600 text-white border-primary-600' : 'bg-white text-gray-700 border-gray-300 hover:border-primary-400 hover:bg-gray-50';
+                let falseBg = ans === false ? 'bg-primary-600 text-white border-primary-600' : 'bg-white text-gray-700 border-gray-300 hover:border-primary-400 hover:bg-gray-50';
+                
+                html += `
+                <div class="p-4 md:p-5 border-2 rounded-xl md:rounded-2xl bg-white transition shadow-sm ${isSubmitted ? (ans === st.ans ? 'border-green-300 bg-green-50/30' : 'border-red-300 bg-red-50/30') : 'border-gray-100'}">
+                    <p class="font-medium text-gray-800 mb-3 md:mb-4 text-base md:text-lg">${st.text}</p>
+                    <div class="flex gap-3 md:gap-4">
+                        <button onclick="selectTf(${i}, true)" class="flex-1 py-2 px-3 md:py-3 md:px-4 rounded-lg md:rounded-xl border-2 font-bold text-sm md:text-base transition-all ${trueBg}" ${isSubmitted ? 'disabled' : ''}>Đúng</button>
+                        <button onclick="selectTf(${i}, false)" class="flex-1 py-2 px-3 md:py-3 md:px-4 rounded-lg md:rounded-xl border-2 font-bold text-sm md:text-base transition-all ${falseBg}" ${isSubmitted ? 'disabled' : ''}>Sai</button>
+                    </div>
+                    ${isSubmitted ? `
+                        <div class="mt-3 md:mt-4 p-2 md:p-3 rounded-lg text-xs md:text-sm ${ans === st.ans ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'} animate-fade-in">
+                            <b>${ans === st.ans ? 'Đúng (+10đ)' : 'Sai'}</b> - ${st.exp}
+                        </div>
+                    ` : ''}
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+        
+        function selectTf(index, val) {
+            if(pracState.tf.completed) return;
+            pracState.tf.ans[index] = val;
+            renderTfQuestion();
+        }
+
+        function submitCurrentTf() {
+            if(pracState.tf.completed) return;
+            if(pracState.tf.ans.includes(null)) {
+                showCustomMsg("Lưu ý", "Bạn vui lòng chọn Đúng/Sai cho tất cả các nhận định.", "fa-solid fa-triangle-exclamation", "text-orange-500");
+                return;
+            }
+            
+            pracState.tf.completed = true;
+            let correctCount = 0;
+            pracState.tf.ans.forEach((a, i) => {
+                if(a === lessonData.quiz.tf.statements[i].ans) correctCount++;
+            });
+            
+            pracState.tf.points = correctCount * 10;
+            if(correctCount > 2) playCorrect(); else playIncorrect();
+            
+            updateScoreDisplay();
+            renderTfQuestion();
+            document.getElementById('tf-nav-0').className = `w-full p-2 text-left text-sm rounded-lg border text-white ${correctCount===4?'bg-green-500 border-green-600':'bg-yellow-500 border-yellow-600'}`;
+        }
+
+        // --- SHORT LOGIC ---
+        function renderShortQuestion() {
+            const q = lessonData.quiz.short[activePracIndex];
+            document.getElementById('short-question-text').innerText = `Câu ${activePracIndex + 1}: ${q.q}`;
+            
+            const input = document.getElementById('short-input');
+            const feedback = document.getElementById('short-feedback');
+            
+            if(pracState.short.completed[activePracIndex]) {
+                input.value = pracState.short.ans[activePracIndex] || "";
+                input.disabled = true;
+                feedback.classList.remove('hidden');
+                
+                // Verify logic
+                const userVal = input.value.trim().toLowerCase();
+                const target = q.ans.toLowerCase();
+                const isCorrect = (userVal === target || userVal.includes(target) || (parseFloat(userVal) === parseFloat(target) && !isNaN(parseFloat(target))));
+                
+                if(isCorrect) {
+                     feedback.className = 'mt-4 p-5 rounded-xl border-2 border-green-200 bg-green-50 text-green-900 animate-fade-in';
+                     feedback.innerHTML = `<p class="font-bold text-lg mb-1"><i class="fa-solid fa-check text-green-600 mr-2"></i> Chính xác! (+10đ)</p><p>${q.exp}</p>`;
+                } else {
+                     feedback.className = 'mt-4 p-5 rounded-xl border-2 border-red-200 bg-red-50 text-red-900 animate-fade-in';
+                     feedback.innerHTML = `<p class="font-bold text-lg mb-1"><i class="fa-solid fa-xmark text-red-600 mr-2"></i> Chưa đúng!</p><p>Đáp án: <b>${q.ans}</b>. ${q.exp}</p>`;
+                }
+            } else {
+                input.value = pracState.short.ans[activePracIndex] || "";
+                input.disabled = false;
+                feedback.classList.add('hidden');
+            }
+            
+            // Auto focus input on load
+            if(!input.disabled) setTimeout(() => input.focus(), 100);
+        }
+
+        function submitCurrentShort() {
+            if(pracState.short.completed[activePracIndex]) return;
+            const inputVal = document.getElementById('short-input').value.trim();
+            
+            if(!inputVal) {
+                showCustomMsg("Lưu ý", "Vui lòng nhập câu trả lời trước khi kiểm tra.", "fa-solid fa-keyboard", "text-blue-500");
+                return;
+            }
+            
+            pracState.short.ans[activePracIndex] = inputVal;
+            pracState.short.completed[activePracIndex] = true;
+            
+            const q = lessonData.quiz.short[activePracIndex];
+            const target = q.ans.toLowerCase();
+            const userValL = inputVal.toLowerCase();
+            const isCorrect = (userValL === target || userValL.includes(target) || (parseFloat(userValL) === parseFloat(target) && !isNaN(parseFloat(target))));
+            
+            const navBtn = document.getElementById(`nav-short-${activePracIndex}`);
+            if(isCorrect) {
+                pracState.short.points += 10;
+                playCorrect();
+                navBtn.className = `w-full p-2 rounded-lg font-bold text-sm text-white bg-green-500 border-2 border-green-600 shadow-sm text-center`;
+            } else {
+                playIncorrect();
+                navBtn.className = `w-full p-2 rounded-lg font-bold text-sm text-white bg-red-500 border-2 border-red-600 shadow-sm text-center`;
+            }
+            
+            updateScoreDisplay();
+            renderShortQuestion();
+        }
+
+
+        // --- NAV & UTILS ---
+        function navPrac(dir) {
+            let max = 0;
+            if(activePracPart === 'mcq') max = lessonData.quiz.mcq.length;
+            if(activePracPart === 'short') max = lessonData.quiz.short.length;
+            
+            if(activePracPart !== 'tf') {
+                activePracIndex += dir;
+                if(activePracIndex < 0) activePracIndex = 0;
+                if(activePracIndex >= max) activePracIndex = max - 1;
+                renderPracticeView();
+            }
+        }
+
+        function resetCurrentQuestion() {
+            if(activePracPart === 'mcq') {
+                if(pracState.mcq.ans[activePracIndex] !== null) {
+                    const wasCorrect = pracState.mcq.ans[activePracIndex] === lessonData.quiz.mcq[activePracIndex].answer;
+                    if(wasCorrect) pracState.mcq.points -= 10;
+                    pracState.mcq.ans[activePracIndex] = null;
+                    const navBtn = document.getElementById(`nav-mcq-${activePracIndex}`);
+                    navBtn.className = `w-full aspect-square rounded-lg font-bold text-sm bg-white border-2 border-primary-500 ring-4 ring-primary-300 text-gray-500 transition-colors shadow-sm flex items-center justify-center`;
+                }
+            } else if (activePracPart === 'tf') {
+                 pracState.tf.completed = false;
+                 pracState.tf.points = 0;
+                 pracState.tf.ans.fill(null);
+                 document.getElementById('tf-nav-0').className = `w-full p-2 text-left text-sm rounded-lg border bg-primary-50 border-primary-500 ring-2 ring-primary-300`;
+            } else if (activePracPart === 'short') {
+                if(pracState.short.completed[activePracIndex]) {
+                    // Check if previous was correct to deduct points
+                    const q = lessonData.quiz.short[activePracIndex];
+                    const prevVal = pracState.short.ans[activePracIndex].toLowerCase();
+                    const target = q.ans.toLowerCase();
+                    const wasCorrect = (prevVal === target || prevVal.includes(target) || (parseFloat(prevVal) === parseFloat(target) && !isNaN(parseFloat(target))));
+                    if(wasCorrect) pracState.short.points -= 10;
+                    
+                    pracState.short.completed[activePracIndex] = false;
+                    pracState.short.ans[activePracIndex] = null;
+                    const navBtn = document.getElementById(`nav-short-${activePracIndex}`);
+                    navBtn.className = `w-full p-2 rounded-lg font-bold text-sm bg-white border-2 border-primary-500 ring-4 ring-primary-300 text-gray-500 text-center`;
+                }
+            }
+            updateScoreDisplay();
+            renderPracticeView();
+        }
+
+        function updateScoreDisplay() {
+            totalScore = pracState.mcq.points + pracState.tf.points + pracState.short.points;
+            document.getElementById('user-score-display').innerText = totalScore;
+        }
+
+        function finishPractice() {
+            updateScoreDisplay();
+            const percent = (totalScore / maxScore) * 100;
+            
+            if(percent >= 50) { // Require 50% to get cert
+                playSound(600, 'sine', 0.2); setTimeout(()=>playSound(800, 'sine', 0.4), 200);
+                document.getElementById('nav-cert-btn').classList.remove('hidden'); // Reveal cert nav
+                document.getElementById('cert-score').innerText = `${totalScore}/${maxScore}`;
+                
+                showCustomMsg("Chúc mừng!", `Bạn đã đạt ${totalScore}/${maxScore} điểm! Bạn đủ điều kiện nhận Chứng nhận hoàn thành.`, "fa-solid fa-trophy", "text-yellow-500");
+                setTimeout(() => navigate('certificate'), 2000);
+            } else {
+                showCustomMsg("Cố gắng lên!", `Bạn đạt ${totalScore}/${maxScore} điểm. Hãy làm lại các câu sai để đạt điểm cao hơn và nhận chứng nhận nhé.`, "fa-solid fa-star-half-stroke", "text-blue-500");
+            }
+        }
+
+        // --- GLOBAL UTILS ---
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(e => console.log(e));
+                document.getElementById('fullscreen-icon').className = 'fa-solid fa-compress';
+            } else {
+                document.exitFullscreen();
+                document.getElementById('fullscreen-icon').className = 'fa-solid fa-expand';
+            }
+        }
+
+        function showCustomMsg(title, text, iconClass = "fa-solid fa-info", iconColorClass = "text-primary-600") {
+            document.getElementById('msg-title').innerText = title;
+            document.getElementById('msg-text').innerText = text;
+            document.getElementById('msg-icon').innerHTML = `<i class="${iconClass} ${iconColorClass}"></i>`;
+            showModal('msg-box');
+        }
+
+        function closeMsg() { hideModal('msg-box'); }
+        function openTeacherLogin() { document.getElementById('pin-input').value = ''; showModal('teacher-login-modal'); }
+        function closeTeacherModal() { hideModal('teacher-login-modal'); }
+        
+        function verifyPin() {
+            const pin = document.getElementById('pin-input').value;
+            if(pin === '123456') { 
+                closeTeacherModal();
+                setTimeout(() => showCustomMsg("Giáo viên", `Tính năng xem báo cáo chi tiết học sinh đang được phát triển. Tạm thời, học sinh hiện tại đạt ${totalScore}/${maxScore} điểm.`, "fa-solid fa-chart-column", "text-primary-600"), 300);
+            } else {
+                const input = document.getElementById('pin-input');
+                input.classList.add('border-red-500', 'text-red-500', 'animate-pulse');
+                setTimeout(() => input.classList.remove('border-red-500', 'text-red-500', 'animate-pulse'), 500);
+            }
+        }
+
+        // Modal animations
+        function showModal(id) {
+            const overlay = document.getElementById('overlay');
+            const modal = document.getElementById(id);
+            overlay.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('scale-90', 'opacity-0');
+                modal.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function hideModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('scale-100', 'opacity-100');
+            modal.classList.add('scale-90', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                const visibleModals = document.querySelectorAll('.fixed.z-50:not(.hidden):not(#overlay)');
+                if(visibleModals.length === 0) document.getElementById('overlay').classList.add('hidden');
+            }, 300); 
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.fixed.z-50:not(#overlay)').forEach(m => {
+                if(!m.classList.contains('hidden')) hideModal(m.id);
+            });
+        }
+    </script>
+</body>
+</html>
